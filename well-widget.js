@@ -18,15 +18,14 @@ const REFRESH_MIN = 30;    // how often iOS may refresh (minutes; iOS decides th
 const OPEN_URL = "https://www.ptdevices.com/device/level/27589"; // tap target: the Well page (opens the PTDevices app if it claims this link, else Safari). "" = just run the script.
 
 // ----- volume estimate -----
-// Scaling factor: volume = (percent/100) * GAL_AT_100. The sensor reports % only.
-// Scaling factor only: volume = (percent/100) * GAL_AT_100.
-// Calibrated Dec 2026: a metered 527 L transfer dropped the sensor 15 pts (55% -> 40%)
-// => ~33 L per 1% => ~880 US gal "at 100%". Supersedes the old 129 gal dry-period estimate.
-// The sensor scale (~24 ft) is wider than the 21.9 ft well, so it never reads a true 100%;
-// it brims near 91% (~804 gal physical ceiling). Realistic band ~800-930 gal; reads slightly
-// high if the fill ran long. This fixes the SLOPE, not the zero point: if the sensor sits off
-// the bottom, absolute volume may under-read ~20 gal. Tape water depth at a known % to pin it.
-const GAL_AT_100 = 880;
+// Scaling factor only: volume = (percent/100) * GAL_AT_100. The sensor reports % only.
+// Calibrated Dec 2026: a metered 527 L transfer dropped the sensor 15 pts (55% -> 40%).
+// Raw slope is ~33 L/% (~880), but heavy rain means recharge refilled some of that during
+// the transfer, so the real slope is lower. Set to 800 (conservative end of the ~800-930 band)
+// so the gauge under-reads rather than over-reads. Supersedes the old 129 gal dry estimate.
+// The sensor scale is wider than the 21.9 ft well, so it never reads a true 100% (brims ~800 gal).
+// A clean recovery test (level + time, no draw) would pin this exactly.
+const GAL_AT_100 = 800;
 const SHOW_LITRES = true; // also show litres (1 US gal = 3.78541 L)
 
 const BG = new Color("#0e1116"), INK = new Color("#e8edf2"), DIM = new Color("#8b95a3");
