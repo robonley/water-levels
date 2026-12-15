@@ -19,12 +19,13 @@ const OPEN_URL = "https://www.ptdevices.com/device/level/27589"; // tap target: 
 
 // ----- volume estimate -----
 // Scaling factor: volume = (percent/100) * GAL_AT_100. The sensor reports % only.
-// The well's pressure sensor spans ~29 ft (wider than the 21.9 ft well), so it NEVER reads
-// ~100%; it tops out near 75% (~800 gal, the brim-full physical ceiling).
-// Calibrated Dec 2026: a metered 527 L transfer dropped the sensor 15 pts (55% -> 40%).
-// Recharge during the fill is small (Oct test 0.09 GPM; ~4 GPM pump => ~35 min fill),
-// => ~33 L per 1% => ~880 US gal "at 100%". Uncertainty ~+/-10% on the fill duration
-// (a shorter fill => higher). Supersedes the old 129 gal dry-period estimate.
+// Scaling factor only: volume = (percent/100) * GAL_AT_100.
+// Calibrated Dec 2026: a metered 527 L transfer dropped the sensor 15 pts (55% -> 40%)
+// => ~33 L per 1% => ~880 US gal "at 100%". Supersedes the old 129 gal dry-period estimate.
+// The sensor scale (~24 ft) is wider than the 21.9 ft well, so it never reads a true 100%;
+// it brims near 91% (~804 gal physical ceiling). Realistic band ~800-930 gal; reads slightly
+// high if the fill ran long. This fixes the SLOPE, not the zero point: if the sensor sits off
+// the bottom, absolute volume may under-read ~20 gal. Tape water depth at a known % to pin it.
 const GAL_AT_100 = 880;
 const SHOW_LITRES = true; // also show litres (1 US gal = 3.78541 L)
 
