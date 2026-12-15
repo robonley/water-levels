@@ -18,9 +18,12 @@ const REFRESH_MIN = 30;    // how often iOS may refresh (minutes; iOS decides th
 const OPEN_URL = "https://www.ptdevices.com/device/level/27107"; // tap target: the Cistern page (opens the PTDevices app if it claims this link, else Safari). "" = just run the script.
 
 // ----- volume estimate -----
-// US gallons when the sensor reads 100% = your cistern's full capacity.
-// Set this to the cistern's full size in US gallons to show volume. null = show % only.
-const GAL_AT_100 = null;
+// US gallons when the sensor reads 100% = cistern full capacity.
+// Calibrated Dec 15 2026: a metered 527 L transfer raised the sensor 63% -> 72% (9 pts),
+// => 58.6 L per 1% => ~5856 L / 1547 US gal at 100%. Assumes no household draw during the fill.
+// Uncertainty ~+/-12% (a 9-pt rise on an integer-% sensor): treat full as ~1400-1750 gal.
+// Recalibrate over a 30-pt rise with no draw to tighten. Assumes a vertical-walled tank.
+const GAL_AT_100 = 1547;
 const SHOW_LITRES = true; // also show litres (1 US gal = 3.78541 L)
 
 const BG = new Color("#0e1116"), INK = new Color("#e8edf2"), DIM = new Color("#8b95a3");
