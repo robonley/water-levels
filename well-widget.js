@@ -18,11 +18,14 @@ const REFRESH_MIN = 30;    // how often iOS may refresh (minutes; iOS decides th
 const OPEN_URL = "https://www.ptdevices.com/device/level/27589"; // tap target: the Well page (opens the PTDevices app if it claims this link, else Safari). "" = just run the script.
 
 // ----- volume estimate -----
-// US gallons when the sensor reads 100%. The sensor only reports a %, so this converts it.
-// Well: Oct 22 2026 pump test gave ~129 US gal at the static-full level.
-// This ASSUMES the sensor reads ~100% at that static-full level. To recalibrate, note the
-// sensor % at a known volume and set GAL_AT_100 = known_gallons / (pct/100).
-const GAL_AT_100 = 129;
+// Scaling factor: volume = (percent/100) * GAL_AT_100. The sensor reports % only.
+// The well's pressure sensor spans ~29 ft (wider than the 21.9 ft well), so it NEVER reads
+// ~100%; it tops out near 75% (~800 gal, the brim-full physical ceiling).
+// Calibrated Dec 2026: a metered 527 L transfer dropped the sensor 15 pts (55% -> 40%).
+// Recharge during the fill is small (Oct test 0.09 GPM; ~4 GPM pump => ~35 min fill),
+// => ~33 L per 1% => ~880 US gal "at 100%". Uncertainty ~+/-10% on the fill duration
+// (a shorter fill => higher). Supersedes the old 129 gal dry-period estimate.
+const GAL_AT_100 = 880;
 const SHOW_LITRES = true; // also show litres (1 US gal = 3.78541 L)
 
 const BG = new Color("#0e1116"), INK = new Color("#e8edf2"), DIM = new Color("#8b95a3");
